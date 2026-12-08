@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Robux to USD & Tax Calculator (2026)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #059669 100%);
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            margin-top: 20px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 8px;
+            color: #34d399;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .ad-space {
+            width: 100%;
+            min-height: 60px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #f8fafc;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background-color: #1e293b;
+            color: #ffffff;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        input:focus, select:focus {
+            border-color: #10b981;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #10b981, #059669);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.02);
+        }
+        .result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border-left: 5px solid #10b981;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 15px;
+        }
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        .highlight-val {
+            font-weight: bold;
+            color: #34d399;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Robux Value & Tax Calculator</h1>
+        <p class="subtitle">Calculate Robux cost in USD, DevEx cashout value, and 30% Marketplace Tax</p>
+
+        <!-- حطي كود إعلان Adsterra هنا الفوق -->
+        <div class="ad-space">
+            
+        </div>
+
+        <div class="form-group">
+            <label for="robuxAmount">Enter Robux Amount (R$):</label>
+            <input type="number" id="robuxAmount" value="1000" min="1" placeholder="e.g. 1000">
+        </div>
+
+        <div class="form-group">
+            <label for="calcType">What do you want to calculate?</label>
+            <select id="calcType">
+                <option value="buy" selected>Buying Cost (How much USD to buy this Robux)</option>
+                <option value="tax">After 30% Roblox Tax (What you receive from Gamepass/Clothing)</option>
+                <option value="devex">DevEx Cashout Value (Real money value for creators)</option>
+            </select>
+        </div>
+
+        <button onclick="calculateRobux()">Calculate Now</button>
+
+        <div class="result-box" id="resultBox">
+            <div class="stat-row">
+                <span>Entered Robux:</span>
+                <span class="highlight-val" id="resInput">1,000 R$</span>
+            </div>
+            <div class="stat-row">
+                <span id="resLabel">Estimated Purchase Price:</span>
+                <span class="highlight-val" id="resOutput">$12.50 USD</span>
+            </div>
+            <div class="stat-row">
+                <span>After 30% Roblox Fee:</span>
+                <span class="highlight-val" id="resAfterTax">700 R$</span>
+            </div>
+        </div>
+
+        <!-- حطي كود إعلان Adsterra هنا لتحت -->
+        <div class="ad-space">
+            
+        </div>
+    </div>
+
+    <script>
+        function calculateRobux() {
+            const amount = parseFloat(document.getElementById('robuxAmount').value);
+            const type = document.getElementById('calcType').value;
+
+            if (isNaN(amount) || amount <= 0) {
+                alert("Please enter a valid Robux amount!");
+                return;
+            }
+
+            const buyPrice = (amount * 0.0125).toFixed(2);
+            const afterTax = Math.floor(amount * 0.70);
+            const devexValue = (amount * 0.0035).toFixed(2);
+
+            document.getElementById('resInput').innerText = amount.toLocaleString() + " R$";
+            document.getElementById('resAfterTax').innerText = afterTax.toLocaleString() + " R$";
+
+            if (type === 'buy') {
+                document.getElementById('resLabel').innerText = "Estimated Cost to Buy:";
+                document.getElementById('resOutput').innerText = "$" + buyPrice + " USD";
+            } else if (type === 'tax') {
+                document.getElementById('resLabel').innerText = "You Receive (After 30% Tax):";
+                document.getElementById('resOutput').innerText = afterTax.toLocaleString() + " R$";
+            } else if (type === 'devex') {
+                document.getElementById('resLabel').innerText = "DevEx Real Cash Value:";
+                document.getElementById('resOutput').innerText = "$" + devexValue + " USD";
+            }
+
+            document.getElementById('resultBox').style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
